@@ -1,0 +1,935 @@
+```html
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP ACC HOANGNAM - Chuyên Acc Roblox (Pet Sim 99 & Blox Fruit)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts hỗ trợ tiếng Việt & phong cách Gaming Cyberpunk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'gaming': ['"Chakra Petch"', 'sans-serif'],
+                        'orbitron': ['"Orbitron"', 'sans-serif'],
+                        'sans': ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#07080f',
+                            card: '#0f1221',
+                            border: '#1e243d',
+                            cyan: '#00f3ff',
+                            pink: '#ff007f',
+                            purple: '#9d00ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Thiết lập nền tối & thanh cuộn tùy chỉnh */
+        body {
+            background-color: #07080f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f3ff, #9d00ff, #ff007f);
+            border-radius: 4px;
+        }
+
+        /* Hiệu ứng chữ NEON ĐỔI MÀU LIÊN TỤC (RGB / Rainbow Neon Glow tối ưu GPU nhẹ) */
+        @keyframes neonColorShift {
+            0%, 100% {
+                color: #ffffff;
+                text-shadow: 0 0 8px #00f3ff, 0 0 20px #0088ff;
+            }
+            33% {
+                color: #ffffff;
+                text-shadow: 0 0 8px #bd00ff, 0 0 20px #7700ff;
+            }
+            66% {
+                color: #ffffff;
+                text-shadow: 0 0 8px #ff007f, 0 0 20px #ff003c;
+            }
+        }
+
+        .neon-rgb-title {
+            animation: neonColorShift 5s infinite ease-in-out;
+            letter-spacing: 0.04em;
+            will-change: text-shadow;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Viền Neon đổi màu nhẹ cho khung nổi bật */
+        @keyframes borderRgbShift {
+            0%, 100% { border-color: #00f3ff; }
+            33% { border-color: #bd00ff; }
+            66% { border-color: #ff007f; }
+        }
+
+        .neon-border-rgb {
+            animation: borderRgbShift 5s infinite ease-in-out;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Hiệu ứng lưới Cyberpunk nền tĩnh siêu nhẹ */
+        .cyber-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(157, 0, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Hiệu ứng Thẻ Sản Phẩm CSS thuần + Vệt sáng quét qua khi chạm/hover */
+        .acc-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+            background: linear-gradient(145deg, #131729, #0b0d18);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+        }
+        .acc-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.14), rgba(255, 0, 127, 0.14), transparent);
+            transform: skewX(-22deg) translate3d(0, 0, 0);
+            transition: left 0.55s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .acc-card:hover::before,
+        .acc-card:active::before {
+            left: 150%;
+        }
+        .acc-card:hover {
+            transform: translate3d(0, -4px, 0);
+            border-color: #00f3ff;
+            box-shadow: 0 10px 24px -6px rgba(0, 243, 255, 0.32);
+        }
+        .acc-card:active {
+            transform: translate3d(0, 0, 0) scale(0.98);
+            border-color: #ff007f;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+        }
+
+        /* Hiệu ứng Gợn Sóng (Ripple) CSS đơn giản khi chạm/bấm nút */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .ripple-btn:active {
+            transform: translate3d(0, 0, 0) scale(0.95);
+        }
+        .ripple-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.6s;
+            pointer-events: none;
+        }
+        .ripple-btn:active::after {
+            transform: scale(0);
+            opacity: 0.4;
+            transition: 0s;
+        }
+
+        /* Pool vòng sóng chạm tái sử dụng tức thì (Zero-Allocation, GPU Transform + Opacity) */
+        @keyframes poolShockwave {
+            0% {
+                transform: translate3d(-50%, -50%, 0) scale(0.15);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate3d(-50%, -50%, 0) scale(1.65);
+                opacity: 0;
+            }
+        }
+        .touch-pool-wave {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            border: 2px solid var(--wave-color, #00f3ff);
+            box-shadow: 0 0 12px var(--wave-color, #00f3ff), inset 0 0 8px var(--wave-color, #00f3ff);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            will-change: transform, opacity;
+            transform: translate3d(-50%, -50%, 0) scale(0.15);
+        }
+        .touch-pool-wave.is-active {
+            animation: poolShockwave 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Nút bấm Neon */
+        .btn-neon-primary {
+            background: linear-gradient(90deg, #00f3ff, #7700ff, #ff007f);
+            background-size: 200% auto;
+            transition: background-position 0.3s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+        .btn-neon-primary:hover {
+            background-position: right center;
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.45);
+        }
+
+        /* Ẩn thanh cuộn ngang cho menu danh mục trên mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans cyber-grid-bg min-h-screen relative selection:bg-cyan-500 selection:text-black">
+
+    <!-- Thanh Thông Báo Chạy Ngang (Top Ticker) -->
+    <div class="relative z-20 bg-gradient-to-r from-cyan-950 via-purple-950 to-pink-950 border-b border-cyan-500/30 py-1.5 px-3 text-xs sm:text-sm overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 text-cyan-300 font-semibold shrink-0">
+                <span class="inline-block w-2 h-2 rounded-full bg-green-400"></span>
+                <span>LƯU Ý:</span>
+            </div>
+            <marquee behavior="scroll" direction="left" class="text-slate-200 font-medium">
+                ⚠️ <strong class="text-amber-300">Lưu ý: đây chỉ là menu tham khảo giá, vui lòng liên hệ admin để bt thêm giá</strong> • Zalo Admin: <strong class="text-cyan-400">0783167978</strong> • Bấm <strong class="text-blue-300">FB Admin</strong> hoặc chọn gói để liên hệ ngay!
+            </marquee>
+        </div>
+    </div>
+
+    <!-- Header Gọn Gàng Chuẩn Mobile-First (Logo nhỏ + Tên shop + Zalo 0783167978 + FB Admin) -->
+    <header class="sticky top-0 z-40 bg-[#07080f]/95 border-b border-slate-800/90">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 py-2.5 sm:py-3.5">
+
+                <!-- Bên trái: Logo icon nhỏ + Tên SHOP ACC HOANGNAM -->
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-purple-600 to-pink-500 p-[2px] neon-border-rgb shrink-0">
+                        <div class="w-full h-full bg-[#090b14] rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-cube text-sm sm:text-lg text-cyan-400 group-hover:rotate-12 transition-transform"></i>
+                        </div>
+                    </div>
+                    <span class="font-orbitron font-black text-xs min-[380px]:text-sm sm:text-xl md:text-2xl neon-rgb-title leading-tight truncate">
+                        SHOP ACC HOANGNAM
+                    </span>
+                </a>
+
+                <!-- Bên phải Header: Nút Zalo: 0783167978 & Nút FB Admin vừa khít màn hình -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <a href="https://zalo.me/0783167978" target="_blank" rel="noopener noreferrer" onclick="copyZaloNumber()" class="ripple-btn flex items-center gap-1 sm:gap-1.5 bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-500/50 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-gaming font-bold text-emerald-300 shadow-sm">
+                        <i class="fa-solid fa-comment-dots text-emerald-400 text-xs sm:text-sm"></i>
+                        <span>Zalo: 0783167978</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1JTvU6vY5s/" target="_blank" rel="noopener noreferrer" class="ripple-btn flex items-center gap-1 sm:gap-1.5 bg-blue-950/90 hover:bg-blue-900 border border-blue-500/50 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-gaming font-bold text-blue-300 shadow-sm">
+                        <i class="fa-brands fa-facebook text-blue-400 text-xs sm:text-sm"></i>
+                        <span>FB Admin</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Chính Sạch Sẽ, Gọn Gàng -->
+    <section class="relative z-10 pt-5 pb-4 sm:pt-9 sm:pb-7 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="relative rounded-3xl overflow-hidden border-2 neon-border-rgb bg-gradient-to-br from-[#0e1226] via-[#130d24] to-[#090c18] p-5 sm:p-9 md:p-11 shadow-xl">
+            <div class="relative z-10 text-center max-w-3xl mx-auto">
+
+                <!-- Tiêu đề chính tên shop Neon đổi màu -->
+                <h1 class="font-orbitron font-black text-2xl min-[380px]:text-3xl sm:text-5xl md:text-6xl uppercase neon-rgb-title mb-4 leading-tight select-none">
+                    SHOP ACC HOANGNAM
+                </h1>
+
+                <!-- Dòng lưu ý nổi bật -->
+                <div class="max-w-2xl mx-auto mb-6 px-3.5 py-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-pink-500/15 to-cyan-500/15 border border-amber-400/50">
+                    <p class="font-gaming font-bold text-xs sm:text-base md:text-lg text-amber-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-400 shrink-0"></i>
+                        <span>Lưu ý: đây chỉ là menu tham khảo giá, vui lòng liên hệ admin để bt thêm giá</span>
+                    </p>
+                </div>
+
+                <!-- Các nút liên hệ nhanh gọn gàng -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+                    <a href="https://www.facebook.com/share/1JTvU6vY5s/" target="_blank" rel="noopener noreferrer" class="ripple-btn px-5 sm:px-7 py-3 rounded-xl font-gaming font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/50 text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/25 flex items-center gap-2">
+                        <i class="fa-brands fa-facebook text-base"></i> FACEBOOK ADMIN
+                    </a>
+                    <a href="https://zalo.me/0783167978" target="_blank" rel="noopener noreferrer" onclick="copyZaloNumber()" class="ripple-btn btn-neon-primary px-5 sm:px-7 py-3 rounded-xl font-gaming font-bold text-white text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-comment-dots text-base"></i> ZALO: 0783167978
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thanh Menu Danh Mục Sản Phẩm -->
+    <section id="danh-muc-menu" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="font-gaming font-bold text-lg sm:text-xl text-white flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-gradient-to-b from-cyan-400 to-pink-500 rounded-full"></span>
+                DANH MỤC MENU THAM KHẢO
+            </h2>
+            <span class="text-xs text-slate-400 hidden sm:inline">Chọn danh mục hoặc bấm vào gói bất kỳ để liên hệ Admin</span>
+        </div>
+
+        <!-- Danh sách nút danh mục gọn gàng -->
+        <div id="category-tabs" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2">
+            <button data-cat="all" onclick="filterByCategory('all')" class="cat-btn ripple-btn active shrink-0 px-5 py-3 rounded-xl font-gaming font-bold text-sm border border-cyan-400 bg-cyan-500/20 text-cyan-300 transition flex items-center gap-2">
+                <i class="fa-solid fa-layer-group"></i> Tất Cả (5)
+            </button>
+            <button data-cat="pet-sim-99" onclick="filterByCategory('pet-sim-99')" class="cat-btn ripple-btn shrink-0 px-5 py-3 rounded-xl font-gaming font-bold text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-amber-400/60 hover:text-amber-300 transition flex items-center gap-2">
+                <i class="fa-solid fa-paw text-amber-400"></i> Acc Pet Sim 99 (3)
+            </button>
+            <button data-cat="blox-fruit" onclick="filterByCategory('blox-fruit')" class="cat-btn ripple-btn shrink-0 px-5 py-3 rounded-xl font-gaming font-bold text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-purple-400/60 hover:text-purple-300 transition flex items-center gap-2">
+                <i class="fa-solid fa-fire-flame-curved text-purple-400"></i> Acc Blox Fruit (1)
+            </button>
+            <button data-cat="but-sivi" onclick="filterByCategory('but-sivi')" class="cat-btn ripple-btn shrink-0 px-5 py-3 rounded-xl font-gaming font-bold text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-pink-400/60 hover:text-pink-300 transition flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib text-pink-400"></i> Bút Sivi (1)
+            </button>
+        </div>
+    </section>
+
+    <!-- Thanh Tìm Kiếm & Sắp Xếp -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div class="bg-[#0d101f] border border-slate-800 rounded-2xl p-4 shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+
+                <!-- Ô tìm kiếm từ khóa / mã số -->
+                <div class="md:col-span-6 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400"></i>
+                    <input type="text" id="search-input" oninput="applyFilters()" placeholder="Tìm nhanh: Rank 20, Rank 10, Rank 7, God Max, Bút Sivi..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none">
+                </div>
+
+                <!-- Lọc theo danh mục -->
+                <div class="md:col-span-3">
+                    <select id="category-select" onchange="filterByCategory(this.value)" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none cursor-pointer">
+                        <option value="all">✨ Tất cả danh mục</option>
+                        <option value="pet-sim-99">🐾 Acc Pet Sim 99</option>
+                        <option value="blox-fruit">🔥 Acc Blox Fruit</option>
+                        <option value="but-sivi">🖊️ Bút Sivi (9k/1 bút 1 tháng)</option>
+                    </select>
+                </div>
+
+                <!-- Sắp xếp giá -->
+                <div class="md:col-span-2">
+                    <select id="sort-select" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none cursor-pointer">
+                        <option value="featured">✨ Mặc định</option>
+                        <option value="price-asc">💰 Giá thấp → cao</option>
+                        <option value="price-desc">💎 Giá cao → thấp</option>
+                    </select>
+                </div>
+
+                <!-- Nút Reset bộ lọc -->
+                <div class="md:col-span-1">
+                    <button onclick="resetFilters()" title="Đặt lại bộ lọc" class="ripple-btn w-full h-full py-3 md:py-0 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 hover:text-cyan-400 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span class="md:hidden text-sm font-semibold">Đặt lại</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Khu Vực Hiển Thị Danh Sách Sản Phẩm -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div class="text-sm text-slate-400">
+                Đang hiển thị <span id="result-count" class="text-cyan-400 font-bold font-orbitron">0</span> mục trong menu tham khảo
+            </div>
+            <div class="text-xs text-amber-300 font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info"></i> Liên hệ Admin qua Zalo/Facebook để biết thêm chi tiết giá
+            </div>
+        </div>
+
+        <!-- Grid Thẻ Sản Phẩm -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Nội dung thẻ sản phẩm được render tự động qua JavaScript -->
+        </div>
+
+        <!-- Trạng thái không tìm thấy sản phẩm -->
+        <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 border border-slate-800 rounded-3xl">
+            <i class="fa-solid fa-ghost text-5xl text-slate-600 mb-4"></i>
+            <h3 class="font-gaming font-bold text-xl text-slate-300 mb-2">Không tìm thấy mục phù hợp!</h3>
+            <p class="text-sm text-slate-400 mb-6">Thử xóa từ khóa tìm kiếm hoặc chọn lại danh mục bên trên nhé.</p>
+            <button onclick="resetFilters()" class="btn-neon-primary px-6 py-2.5 rounded-xl font-gaming font-bold text-white text-sm">
+                Xem Toàn Bộ Menu
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-[#05060b] border-t border-slate-800/90 pt-12 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
+            <div>
+                <h3 class="font-orbitron font-black text-xl sm:text-2xl neon-rgb-title mb-3">SHOP ACC HOANGNAM</h3>
+                <p class="text-xs text-amber-300 font-semibold mb-2">
+                    ⚠️ Lưu ý: đây chỉ là menu tham khảo giá, vui lòng liên hệ admin để bt thêm giá.
+                </p>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                    Chuyên cung cấp Acc Roblox <strong class="text-amber-400">Pet Simulator 99</strong>, <strong class="text-purple-400">Blox Fruits</strong> & <strong class="text-pink-400">Bút Sivi</strong> uy tín, giá học sinh. Hỗ trợ giao dịch siêu tốc qua Facebook và Zalo.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.facebook.com/share/1JTvU6vY5s/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 hover:bg-blue-600 hover:text-white flex items-center gap-2 transition font-bold text-xs">
+                        <i class="fa-brands fa-facebook-f"></i> Facebook Admin
+                    </a>
+                    <a href="https://zalo.me/0783167978" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyan-600/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-600 hover:text-white flex items-center gap-2 transition font-bold text-xs">
+                        <i class="fa-solid fa-comment-dots"></i> Zalo: 0783167978
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-gaming font-bold text-white uppercase tracking-wider mb-4">Bảng Giá Menu Tham Khảo</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><button onclick="filterByCategory('pet-sim-99')" class="hover:text-amber-400 transition">» Acc Rank 20 (Pet Sim 99) — <span class="text-emerald-400 font-bold">17.000đ</span></button></li>
+                    <li><button onclick="filterByCategory('pet-sim-99')" class="hover:text-amber-400 transition">» Acc Rank 10 (Pet Sim 99) — <span class="text-emerald-400 font-bold">5.000đ</span></button></li>
+                    <li><button onclick="filterByCategory('pet-sim-99')" class="hover:text-amber-400 transition">» Acc Rank 7 (Pet Sim 99) — <span class="text-emerald-400 font-bold">2.000đ</span></button></li>
+                    <li><button onclick="filterByCategory('blox-fruit')" class="hover:text-purple-400 transition">» Acc God Max (Blox Fruit) — <span class="text-emerald-400 font-bold">22.000đ</span></button></li>
+                    <li><button onclick="filterByCategory('but-sivi')" class="hover:text-pink-400 transition">» Bút Sivi (1 tháng) — <span class="text-emerald-400 font-bold">9k/1 bút 1 tháng</span></button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-gaming font-bold text-white uppercase tracking-wider mb-4">Liên Hệ Hỗ Trợ Trực Tiếp</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-brands fa-facebook text-blue-400 text-base"></i>
+                        <a href="https://www.facebook.com/share/1JTvU6vY5s/" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:underline font-semibold">
+                            facebook.com/share/1JTvU6vY5s/
+                        </a>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-phone-volume text-emerald-400 text-base"></i>
+                        <span>Zalo Admin: <a href="https://zalo.me/0783167978" target="_blank" rel="noopener noreferrer" class="text-white font-orbitron font-bold hover:text-cyan-400">0783167978</a></span>
+                        <button onclick="copyZaloNumber()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-600 text-[11px] text-cyan-300 hover:text-white border border-slate-700 transition">
+                            Copy
+                        </button>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-pink-400 text-base"></i>
+                        <span>Giao dịch uy tín, hỗ trợ nhiệt tình 24/7</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-xs text-slate-500 pt-6">
+            © 2026 <strong class="text-slate-300">SHOP ACC HOANGNAM</strong> — Menu Tham Khảo Giá Acc Roblox & Bút Sivi.
+        </div>
+    </footer>
+
+    <!-- ================= CÁC MODAL TƯƠNG TÁC ================= -->
+
+    <!-- 1. Modal Xem Chi Tiết Tài Khoản -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80">
+        <div class="bg-[#0d1122] border-2 border-cyan-500/50 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900">
+                <h3 id="modal-detail-title" class="font-gaming font-bold text-lg sm:text-xl text-cyan-400">Chi Tiết Gói Acc</h3>
+                <button onclick="closeModal('detail-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-detail-body" class="p-6 max-h-[82vh] overflow-y-auto">
+                <!-- Nội dung chi tiết acc được chèn bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modal Hướng Dẫn Giao Dịch & Liên Hệ Admin (Facebook / Zalo) -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85">
+        <div class="bg-[#0d1122] border-2 neon-border-rgb rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900">
+                <h3 class="font-gaming font-bold text-lg text-cyan-300 flex items-center gap-2">
+                    <i class="fa-solid fa-headset text-pink-400"></i> Liên Hệ Admin Mua Hàng
+                </h3>
+                <button onclick="closeModal('order-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="order-modal-body" class="p-6 space-y-4">
+                <!-- Nội dung đơn hàng & nút liên hệ FB/Zalo -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Thông Báo Nhanh (Thay thế hoàn toàn alert()) -->
+    <div id="toast-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ================= JAVASCRIPT LOGIC (TOUCH POOL + GPU SMOOTH) ================= -->
+    <script>
+        // 1. Danh sách sản phẩm: Acc Roblox (Pet Sim 99, Blox Fruit) & Bút Sivi
+        const productsData = [
+            {
+                id: "PS99-R20",
+                group: "roblox",
+                category: "pet-sim-99",
+                categoryName: "Acc Pet Sim 99",
+                badge: "VIP RANK 20",
+                badgeColor: "from-cyan-500 to-blue-600",
+                title: "Acc Rank 20 (Ps99) • Pet Simulator 99 VIP",
+                price: 17000,
+                priceNote: "17.000đ",
+                image: "https://placehold.co/600x360/08142b/00f3ff?text=PET+SIM+99+%E2%80%A2+RANK+20",
+                specs: {
+                    "Danh mục": "Acc Roblox",
+                    "Tựa game": "Pet Sim 99",
+                    "Cấp độ": "Rank 20 Chuẩn",
+                    "Giá tham khảo": "17k vnđ"
+                },
+                description: "Tài khoản Roblox Pet Simulator 99 đạt sẵn Rank 20, mở khóa nhiều ô trang bị Pet và tính năng VIP giúp bạn cày Gems, săn Huge cực nhanh. Vui lòng liên hệ Admin để biết thêm chi tiết giá và tình trạng kho."
+            },
+            {
+                id: "PS99-R10",
+                group: "roblox",
+                category: "pet-sim-99",
+                categoryName: "Acc Pet Sim 99",
+                badge: "PHỔ BIẾN",
+                badgeColor: "from-amber-500 to-orange-600",
+                title: "Acc Rank 10 (Ps99) • Pet Simulator 99",
+                price: 5000,
+                priceNote: "5.000đ",
+                image: "https://placehold.co/600x360/1f1407/fbbf24?text=PET+SIM+99+%E2%80%A2+RANK+10",
+                specs: {
+                    "Danh mục": "Acc Roblox",
+                    "Tựa game": "Pet Sim 99",
+                    "Cấp độ": "Rank 10",
+                    "Giá tham khảo": "5k vnđ"
+                },
+                description: "Acc Roblox Pet Simulator 99 đạt sẵn Rank 10 giá tiết kiệm 5.000đ. Phù hợp làm acc phụ treo farm hoặc bắt đầu trải nghiệm nhanh thế giới PS99. Liên hệ Admin để chốt đơn ngay!"
+            },
+            {
+                id: "PS99-R07",
+                group: "roblox",
+                category: "pet-sim-99",
+                categoryName: "Acc Pet Sim 99",
+                badge: "GIÁ SIÊU RẺ",
+                badgeColor: "from-emerald-500 to-teal-600",
+                title: "Acc Rank 7 (Ps99) • Pet Simulator 99",
+                price: 2000,
+                priceNote: "2.000đ",
+                image: "https://placehold.co/600x360/071f17/34d399?text=PET+SIM+99+%E2%80%A2+RANK+7",
+                specs: {
+                    "Danh mục": "Acc Roblox",
+                    "Tựa game": "Pet Sim 99",
+                    "Cấp độ": "Rank 7",
+                    "Giá tham khảo": "2k vnđ"
+                },
+                description: "Gói Acc Pet Sim 99 Rank 7 giá hạt dẻ 2.000đ tại SHOP ACC HOANGNAM. Sẵn sàng vào trade và cày sự kiện ngay lập tức. Nhắn Zalo hoặc Facebook Admin để giao dịch."
+            },
+            {
+                id: "BF-GODMAX",
+                group: "roblox",
+                category: "blox-fruit",
+                categoryName: "Acc Blox Fruit",
+                badge: "HOT BEST SELLER",
+                badgeColor: "from-purple-500 to-pink-600",
+                title: "Acc God Max • Blox Fruits Full Võ Thuật",
+                price: 22000,
+                priceNote: "22.000đ",
+                image: "https://placehold.co/600x360/190929/d946ef?text=BLOX+FRUIT+%E2%80%A2+GOD+MAX",
+                specs: {
+                    "Danh mục": "Acc Roblox",
+                    "Tựa game": "Blox Fruits",
+                    "Võ thuật": "Godhuman Max",
+                    "Giá tham khảo": "22k vnđ"
+                },
+                description: "Tài khoản Roblox Blox Fruits Max Level sở hữu võ Godhuman (God Max), sẵn sàng đi PvP, săn Bounty hoặc đi Raid. Vui lòng liên hệ Admin để biết thêm giá và nhận acc."
+            },
+            {
+                id: "SIVI-1M",
+                group: "but-sivi",
+                category: "but-sivi",
+                categoryName: "Bút Sivi",
+                badge: "MỚI • 1 THÁNG",
+                badgeColor: "from-pink-500 to-rose-600",
+                title: "Bút Sivi • Gói Sử Dụng 1 Tháng",
+                price: 9000,
+                priceNote: "9k/1 bút 1 tháng",
+                image: "https://placehold.co/600x360/26091b/ff4da6?text=BUT+SIVI+%E2%80%A2+9K%2F1+BUT+1+THANG",
+                specs: {
+                    "Danh mục": "Bút Sivi",
+                    "Thời hạn": "1 Tháng",
+                    "Số lượng": "1 Bút",
+                    "Đơn giá": "9k/1 bút 1 tháng"
+                },
+                description: "Gói Bút Sivi thời hạn 1 tháng với mức giá tham khảo chỉ 9k/1 bút 1 tháng. Hỗ trợ kích hoạt nhanh gọn, vui lòng liên hệ trực tiếp Admin qua Facebook hoặc Zalo để biết thêm giá chi tiết!"
+            }
+        ];
+
+        // 2. Quản lý trạng thái ứng dụng
+        let currentCategory = 'all';
+
+        // Hiển thị thông báo Toast góc màn hình
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const colors = {
+                success: 'border-emerald-500 bg-slate-900/95 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.35)]',
+                error: 'border-rose-500 bg-slate-900/95 text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.35)]',
+                info: 'border-cyan-500 bg-slate-900/95 text-cyan-300 shadow-[0_0_20px_rgba(0,243,255,0.35)]'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-bell text-cyan-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border ${colors[type]} text-xs sm:text-sm font-semibold transition-all duration-200`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate3d(16px, 0, 0)';
+                setTimeout(() => toast.remove(), 220);
+            }, 3000);
+        }
+
+        // Hàm sao chép văn bản an toàn tương thích iFrame
+        function copyTextToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || `Đã sao chép: ${text}`, 'success');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng bôi đen copy thủ công!', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyZaloNumber() {
+            copyTextToClipboard('0783167978', 'Đã sao chép SĐT Zalo Admin: 0783167978');
+        }
+
+        // 3. Render danh sách thẻ sản phẩm (CSS thuần siêu mượt)
+        function renderProducts(list) {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultCount = document.getElementById('result-count');
+
+            resultCount.textContent = list.length;
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            list.forEach(item => {
+                const specsKeys = Object.keys(item.specs);
+                let categoryIcon = '<i class="fa-solid fa-fire-flame-curved text-purple-400 mr-1"></i>';
+                if (item.category === 'pet-sim-99') {
+                    categoryIcon = '<i class="fa-solid fa-paw text-amber-400 mr-1"></i>';
+                } else if (item.category === 'but-sivi') {
+                    categoryIcon = '<i class="fa-solid fa-pen-nib text-pink-400 mr-1"></i>';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'acc-card rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <!-- Ảnh & Nhãn -->
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-950">
+                            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x360/0f172a/00f3ff?text=SHOP+ACC+HOANGNAM'">
+
+                            <!-- Mã số -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/85 border border-cyan-500/40 font-orbitron font-bold text-[11px] text-cyan-300">
+                                #${item.id}
+                            </span>
+
+                            <!-- Badge nổi bật -->
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-gradient-to-r ${item.badgeColor} font-gaming font-bold text-[11px] text-white shadow">
+                                ${item.badge}
+                            </span>
+
+                            <!-- Tên nhóm góc dưới ảnh -->
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0b0d18] via-[#0b0d18]/90 to-transparent pt-6 pb-2 px-3 flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                                    ${categoryIcon}${item.categoryName}
+                                </span>
+                                <span class="text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded">
+                                    Tham khảo
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Nội dung thông tin -->
+                        <div class="p-4">
+                            <h3 class="font-gaming font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition-colors line-clamp-2 min-h-[52px] mb-3">
+                                ${item.title}
+                            </h3>
+
+                            <!-- Thông số chi tiết (2 cột) -->
+                            <div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/80 text-xs mb-3">
+                                ${specsKeys.map(key => `
+                                    <div class="truncate">
+                                        <span class="text-slate-500 block text-[10px]">${key}:</span>
+                                        <span class="text-slate-200 font-semibold">${item.specs[key]}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Giá tiền & Nút Liên Hệ Mua Ngay -->
+                    <div class="px-4 pb-4 pt-1">
+                        <div class="flex items-center justify-between mb-3 bg-slate-950/80 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                            <span class="text-[11px] text-slate-400 uppercase font-semibold">Giá tham khảo:</span>
+                            <span class="font-orbitron font-black text-base sm:text-lg text-emerald-400">${item.priceNote}</span>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-2">
+                            <button onclick="openDetailModal('${item.id}')" class="ripple-btn col-span-4 py-2.5 px-2 rounded-xl bg-slate-900 hover:bg-cyan-950/80 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 font-gaming font-bold text-xs uppercase tracking-wider">
+                                Chi Tiết
+                            </button>
+                            <button onclick="buyNow('${item.id}')" class="ripple-btn btn-neon-primary col-span-8 py-2.5 px-3 rounded-xl font-gaming font-bold text-white text-xs uppercase tracking-wider shadow flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i> Liên Hệ Mua Ngay
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 4. Lọc & Tìm kiếm sản phẩm
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.getElementById('category-select').value = category;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn ripple-btn active shrink-0 px-5 py-3 rounded-xl font-gaming font-bold text-sm border border-cyan-400 bg-cyan-500/20 text-cyan-300 transition flex items-center gap-2';
+                } else {
+                    btn.className = 'cat-btn ripple-btn shrink-0 px-5 py-3 rounded-xl font-gaming font-bold text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-cyan-500/50 hover:text-white transition flex items-center gap-2';
+                }
+            });
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+            const sortType = document.getElementById('sort-select').value;
+
+            let filtered = productsData.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+
+                const specsText = Object.values(item.specs).join(' ').toLowerCase();
+                const matchKeyword = !keyword ||
+                    item.id.toLowerCase().includes(keyword) ||
+                    item.title.toLowerCase().includes(keyword) ||
+                    item.categoryName.toLowerCase().includes(keyword) ||
+                    item.priceNote.toLowerCase().includes(keyword) ||
+                    specsText.includes(keyword);
+
+                return matchCat && matchKeyword;
+            });
+
+            if (sortType === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortType === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            renderProducts(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            filterByCategory('all');
+            showToast('Đã hiển thị toàn bộ danh mục!', 'info');
+        }
+
+        // 5. Mở hộp thoại Liên Hệ Admin Mua Hàng (Facebook / Zalo)
+        function showOrderContactModal(product) {
+            const orderCode = 'HN' + Math.floor(1000 + Math.random() * 9000);
+            const copyMessage = `Chào Admin SHOP ACC HOANGNAM, mình muốn hỏi mua gói: ${product.title} - Giá tham khảo: ${product.priceNote} (Mã: #${orderCode})`;
+
+            document.getElementById('order-modal-body').innerHTML = `
+                <div class="bg-slate-950/90 p-4 rounded-2xl border border-cyan-500/30 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Mã tham chiếu:</span>
+                        <span class="font-orbitron font-bold text-cyan-400">#${orderCode}</span>
+                    </div>
+                    <div class="text-base font-gaming font-bold text-white">${product.title}</div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                        <span class="text-xs text-slate-400">Giá tham khảo:</span>
+                        <span class="font-orbitron font-black text-xl text-emerald-400">${product.priceNote}</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
+                    <div class="font-bold text-amber-300"><i class="fa-solid fa-circle-info mr-1.5"></i>Cách liên hệ Admin nhanh nhất:</div>
+                    <p>1. Bấm nút <strong>Sao chép tên gói sản phẩm</strong> bên dưới.</p>
+                    <p>2. Nhắn tin trực tiếp qua <strong>Facebook</strong> hoặc <strong>Zalo (0783167978)</strong> cho Admin Hoàng Nam để chốt giá và nhận ngay!</p>
+                </div>
+
+                <button onclick="copyTextToClipboard('${copyMessage.replace(/'/g, "\\'")}', 'Đã sao chép tên gói sản phẩm! Hãy dán gửi cho Admin nhé.')" class="ripple-btn w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 font-gaming font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
+                    <i class="fa-regular fa-copy"></i> Sao Chép Tên Gói Sản Phẩm
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <a href="https://www.facebook.com/share/1JTvU6vY5s/" target="_blank" rel="noopener noreferrer" class="ripple-btn py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-gaming font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 transition">
+                        <i class="fa-brands fa-facebook text-base"></i> Nhắn Facebook
+                    </a>
+                    <a href="https://zalo.me/0783167978" target="_blank" rel="noopener noreferrer" class="ripple-btn btn-neon-primary py-3 px-4 rounded-xl text-white font-gaming font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition">
+                        <i class="fa-solid fa-comment-dots text-base"></i> Zalo: 0783167978
+                    </a>
+                </div>
+            `;
+            openModal('order-modal');
+        }
+
+        function buyNow(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            closeModal('detail-modal');
+            showOrderContactModal(product);
+        }
+
+        // 6. Các Modal chức năng
+        function openDetailModal(productId) {
+            const item = productsData.find(p => p.id === productId);
+            if (!item) return;
+
+            document.getElementById('modal-detail-title').textContent = `#${item.id} • ${item.categoryName}`;
+            document.getElementById('modal-detail-body').innerHTML = `
+                <div class="space-y-5">
+                    <div class="rounded-2xl overflow-hidden border border-slate-700">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-52 sm:h-60 object-cover">
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-gradient-to-r ${item.badgeColor} text-xs font-gaming font-bold text-white mb-2">${item.badge}</span>
+                        <h4 class="font-gaming font-bold text-lg sm:text-xl text-white">${item.title}</h4>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">${item.description}</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                        ${Object.entries(item.specs).map(([k, v]) => `
+                            <div>
+                                <div class="text-[11px] text-slate-500">${k}</div>
+                                <div class="text-xs sm:text-sm font-bold text-cyan-300 mt-0.5">${v}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-800">
+                        <div>
+                            <div class="text-xs text-slate-400">Giá tham khảo tại SHOP ACC HOANGNAM:</div>
+                            <span class="font-orbitron font-black text-2xl text-emerald-400">${item.priceNote}</span>
+                        </div>
+                        <button onclick="buyNow('${item.id}')" class="ripple-btn btn-neon-primary px-7 py-3.5 rounded-xl font-gaming font-bold text-white text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Liên Hệ Mua Ngay
+                        </button>
+                    </div>
+                </div>
+            `;
+            openModal('detail-modal');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // 7. Pool vòng sóng chạm tái sử dụng tức thì (Zero-Allocation, tối ưu GPU mượt mà)
+        const TOUCH_POOL_SIZE = 6;
+        const touchWavePool = [];
+        let touchPoolIndex = 0;
+        const neonPalette = ['#00f3ff', '#ff007f', '#bd00ff', '#00ff88'];
+
+        function initTouchWavePool() {
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < TOUCH_POOL_SIZE; i++) {
+                const wave = document.createElement('span');
+                wave.className = 'touch-pool-wave';
+                wave.addEventListener('animationend', () => {
+                    wave.classList.remove('is-active');
+                    wave.style.opacity = '0';
+                }, { passive: true });
+                fragment.appendChild(wave);
+                touchWavePool.push(wave);
+            }
+            document.body.appendChild(fragment);
+        }
+
+        function triggerPooledTouchWave(clientX, clientY) {
+            if (touchWavePool.length === 0) return;
+            const wave = touchWavePool[touchPoolIndex];
+            touchPoolIndex = (touchPoolIndex + 1) % TOUCH_POOL_SIZE;
+
+            const color = neonPalette[touchPoolIndex % neonPalette.length];
+            wave.classList.remove('is-active');
+            wave.style.setProperty('--wave-color', color);
+            wave.style.left = clientX + 'px';
+            wave.style.top = clientY + 'px';
+
+            // Kích hoạt lại animation GPU tức thì không cần tạo node mới
+            void wave.offsetWidth;
+            wave.classList.add('is-active');
+        }
+
+        // Khởi chạy khi tải trang xong
+        window.addEventListener('DOMContentLoaded', () => {
+            initTouchWavePool();
+            renderProducts(productsData);
+
+            document.addEventListener('pointerdown', (e) => {
+                triggerPooledTouchWave(e.clientX, e.clientY);
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
+```
