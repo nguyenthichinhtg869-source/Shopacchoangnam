@@ -255,10 +255,10 @@
         <!-- 3. BỘ LỌC DANH MỤC & NÚT CHỌN GÓI DỊCH VỤ NHANH -->
         <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
-                <!-- Các nút lọc danh mục -->
+                <!-- Các nút lọc danh mục theo đúng thứ tự ban đầu -> danh mục mới -->
                 <div id="categoryButtons" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                     <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-tab btn-press shrink-0 px-4 py-2.5 rounded-xl font-gaming font-bold text-xs sm:text-sm border border-cyan-400 bg-cyan-500/20 text-cyan-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-layer-group"></i> Tất Cả (8)
+                        <i class="fa-solid fa-layer-group"></i> Tất Cả (13)
                     </button>
                     <button type="button" data-cat="pet-sim-99" onclick="filterCategory('pet-sim-99')" class="cat-tab btn-press shrink-0 px-4 py-2.5 rounded-xl font-gaming font-bold text-xs sm:text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-cyan-400/50 hover:text-white transition flex items-center gap-1.5">
                         <i class="fa-solid fa-paw text-amber-400"></i> Acc Pet Sim 99 (3)
@@ -275,18 +275,26 @@
                     <button type="button" data-cat="cay-thue-bf" onclick="filterCategory('cay-thue-bf')" class="cat-tab btn-press shrink-0 px-4 py-2.5 rounded-xl font-gaming font-bold text-xs sm:text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-emerald-400/50 hover:text-white transition flex items-center gap-1.5">
                         <i class="fa-solid fa-dragon text-emerald-400"></i> Cày Thuê BF (1)
                     </button>
+                    <button type="button" data-cat="acc" onclick="filterCategory('acc')" class="cat-tab btn-press shrink-0 px-4 py-2.5 rounded-xl font-gaming font-bold text-xs sm:text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-teal-400/50 hover:text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-shield text-teal-400"></i> Acc Clone (2)
+                    </button>
+                    <button type="button" data-cat="umo-cloud" onclick="filterCategory('umo-cloud')" class="cat-tab btn-press shrink-0 px-4 py-2.5 rounded-xl font-gaming font-bold text-xs sm:text-sm border border-slate-800 bg-slate-900/90 text-slate-300 hover:border-sky-400/50 hover:text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud text-sky-400"></i> Umo Cloud (3)
+                    </button>
                 </div>
 
                 <!-- Ô chọn nhanh (select) đồng bộ + Nút + Chọn Gói Dịch Vụ LH -->
                 <div class="flex items-center gap-2 shrink-0">
                     <div class="relative flex-1 sm:flex-initial">
                         <select id="categorySelect" onchange="filterCategory(this.value)" aria-label="Lọc danh mục" class="w-full sm:w-52 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl pl-3.5 pr-8 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 focus:outline-none cursor-pointer appearance-none">
-                            <option value="all">Tất Cả (8)</option>
+                            <option value="all">Tất Cả (13)</option>
                             <option value="pet-sim-99">Acc Pet Sim 99 (3)</option>
                             <option value="blox-fruit">Acc Blox Fruit (1)</option>
                             <option value="but-sivi">Bút Sivi (1)</option>
                             <option value="tab-clone">Tab Clone (3)</option>
                             <option value="cay-thue-bf">Cày Thuê BF (1)</option>
+                            <option value="acc">Acc Clone (2)</option>
+                            <option value="umo-cloud">Umo Cloud (3)</option>
                         </select>
                         <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 text-xs pointer-events-none"></i>
                     </div>
@@ -298,149 +306,188 @@
             </div>
         </section>
 
-        <!-- KHU VỰC NỘI DUNG CHÍNH: 8 GÓI SẢN PHẨM + MỤC CÀY THUÊ BLOX FRUIT -->
+        <!-- KHU VỰC NỘI DUNG CHÍNH: SẢN PHẨM BAN ĐẦU -> CÀY THUÊ BLOX FRUIT -> ACC CLONE & UMO CLOUD -->
         <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-14 space-y-10">
 
-            <!-- 4. LƯỚI 8 GÓI SẢN PHẨM CHÍNH -->
-            <section id="productsSection">
-                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- 4. LƯỚI GÓI SẢN PHẨM BAN ĐẦU (Acc Pet Sim 99, Acc Blox Fruit, Bút Sivi, Tab Clone) -->
+            <section id="initialProductsSection" class="space-y-6">
+                <div id="initialProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     <!-- Render tự động bằng JS -->
                 </div>
             </section>
 
-            <!-- 5. MỤC CÀY THUÊ BLOX FRUIT (CHÈN HÌNH ẢNH BẢNG GIÁ TRỰC TIẾP & SỬA THÀNH TỘC V1 - V3) -->
-            <section id="cayThueBfSection" class="rounded-3xl border-2 border-purple-500/40 bg-gradient-to-br from-[#0d1226] via-[#120e24] to-[#080b18] overflow-hidden shadow-2xl">
-                <!-- Tiêu đề khu vực Cày Thuê BF -->
-                <div class="px-4 sm:px-7 py-4 bg-gradient-to-r from-cyan-500/15 via-purple-600/20 to-pink-500/15 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <!-- 5. KHỐI CÀY THUÊ BLOX FRUIT (Mục số 5 đúng thứ tự ban đầu) -->
+            <section id="cayThueBfSection" class="rounded-3xl border-2 border-emerald-400/50 bg-gradient-to-br from-[#0a1326] via-[#101029] to-[#080b18] p-4 sm:p-7 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 shadow-lg shrink-0">
-                            <i class="fa-solid fa-dragon text-lg"></i>
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 shadow-lg shrink-0">
+                            <i class="fa-solid fa-dragon text-xl"></i>
                         </div>
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h2 class="font-orbitron font-black text-base sm:text-xl text-white uppercase">CÀY THUÊ BLOX FRUIT</h2>
-                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-gaming font-bold text-[11px]">HOANGNAM STORE</span>
+                                <h2 class="font-orbitron font-black text-lg sm:text-2xl text-emerald-300 uppercase">Cày Thuê Blox Fruit</h2>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-bold">HOANGNAM STORE</span>
                             </div>
-                            <p class="text-xs text-slate-300">“Uy Tín - Nhanh Chóng - Giá Hợp Lý” • Lưu ý: <span class="text-amber-300 font-bold">+ 20% Card</span></p>
+                            <p class="text-xs text-slate-300 mt-0.5">Uy Tín - Nhanh Chóng - Giá Hợp Lý • Bấm vào ảnh bảng giá để phóng to</p>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="openLightbox()" class="btn-press px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-gaming font-bold text-xs flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i> Phóng To Ảnh Bảng Giá
-                        </button>
-                        <button type="button" onclick="openContactModal('BF-LV-1-700')" class="btn-neon-gradient px-4 py-2 rounded-xl font-gaming font-bold text-slate-950 text-xs uppercase tracking-wider shadow flex items-center gap-1.5">
-                            <i class="fa-solid fa-bolt"></i> CHỌN GÓI CÀY THUÊ & LIÊN HỆ
-                        </button>
-                    </div>
+                    <button type="button" onclick="openContactModal('BF-LV-1-700')" class="btn-neon-gradient px-5 py-3 rounded-xl font-gaming font-bold text-slate-950 text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-bolt"></i> ĐẶT CÀY THUÊ NGAY
+                    </button>
                 </div>
 
-                <!-- Nội dung 2 cột: Ảnh Bảng Giá SVG (trái) + Lưới 5 nhóm tóm tắt rõ ràng (phải) -->
-                <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Cột Trái: Hình ảnh bảng giá HOANGNAM STORE BLOX FRUIT (Tộc v1 - v3 : 15K) -->
-                    <div class="lg:col-span-5">
-                        <div onclick="openLightbox()" class="group relative rounded-2xl overflow-hidden border-2 border-amber-400/50 hover:border-cyan-400 bg-[#191d3a] cursor-pointer shadow-xl transition">
-                            <div class="bf-poster-container w-full group-hover:scale-[1.01] transition-transform duration-300"></div>
-                            <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/85 border border-cyan-400/60 text-cyan-300 text-xs font-gaming font-bold flex items-center gap-1.5 shadow-lg">
-                                <i class="fa-solid fa-expand"></i> Bấm phóng to ảnh
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Cột trái: Ảnh bảng giá HOANGNAM STORE BLOX FRUIT (SVG sắc nét + phóng to) -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div onclick="openLightbox()" class="relative w-full rounded-2xl overflow-hidden border-2 border-amber-400/50 hover:border-cyan-400 transition cursor-pointer group shadow-xl bg-[#161b36]">
+                            <div class="bf-poster-container w-full"></div>
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-end justify-center pb-3">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-400/70 text-cyan-300 font-gaming font-bold text-xs flex items-center gap-1.5 shadow-lg">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Phóng To Ảnh Bảng Giá
+                                </span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Cột Phải: Lưới bảng giá tóm tắt rõ ràng gồm 5 nhóm -->
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <!-- Nhóm 1: Cày Lever -->
-                            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
-                                <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-800">
-                                    <h3 class="font-gaming font-bold text-sm sm:text-base text-amber-300 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-bolt text-amber-400"></i> 1. Cày Lever
-                                    </h3>
-                                    <span class="text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded">+ 20% Card</span>
-                                </div>
-                                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
-                                    <li class="flex justify-between"><span>Lv 1 - 700</span><strong class="text-emerald-400 font-orbitron">10K</strong></li>
-                                    <li class="flex justify-between"><span>700 - 1500</span><strong class="text-emerald-400 font-orbitron">20K</strong></li>
-                                    <li class="flex justify-between"><span>1500 - 2800</span><strong class="text-emerald-400 font-orbitron">50K</strong></li>
-                                    <li class="flex justify-between"><span>Lv 1 - 2800</span><strong class="text-emerald-400 font-orbitron">50K</strong></li>
-                                    <li class="flex justify-between"><span>Full quest ẩn Sea 1</span><strong class="text-emerald-400 font-orbitron">50K</strong></li>
+                    <!-- Cột phải: Bảng chi tiết dịch vụ & nút đặt nhanh -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Cày Lever -->
+                        <div class="bg-slate-950/90 border border-cyan-500/35 rounded-2xl p-4 space-y-2">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                                <h3 class="font-gaming font-bold text-sm sm:text-base text-cyan-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt text-amber-400"></i> Cày Lever
+                                </h3>
+                                <span class="text-[11px] font-bold text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded">+ 20% Card</span>
+                            </div>
+                            <ul class="space-y-1.5 text-xs sm:text-sm">
+                                <li class="flex justify-between"><span class="text-slate-300">Lv 1 - 700</span><span class="font-orbitron font-bold text-emerald-400">10K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">700 - 1500</span><span class="font-orbitron font-bold text-emerald-400">20K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">1500 - 2800</span><span class="font-orbitron font-bold text-emerald-400">50K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Lv 1 - 2800</span><span class="font-orbitron font-bold text-emerald-400">50K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Full quest ẩn Sea 1</span><span class="font-orbitron font-bold text-emerald-400">50K</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Draco & Lấy Tộc -->
+                        <div class="space-y-3.5">
+                            <div class="bg-slate-950/90 border border-emerald-500/35 rounded-2xl p-4 space-y-2">
+                                <h3 class="font-gaming font-bold text-sm sm:text-base text-emerald-300 border-b border-slate-800 pb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-dragon text-emerald-400"></i> Draco
+                                </h3>
+                                <ul class="space-y-1.5 text-xs sm:text-sm">
+                                    <li class="flex justify-between"><span class="text-slate-300">Full đai</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                    <li class="flex justify-between items-start gap-2">
+                                        <span class="text-slate-300">Rồng v1 - v3 <span class="block text-[10px] text-slate-400">(tb đủ điểm fragment sẽ bull)</span></span>
+                                        <span class="font-orbitron font-bold text-emerald-400 shrink-0">30K</span>
+                                    </li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Súng rồng</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Kiếm rồng</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                </ul>
+                                <p class="text-[11px] text-rose-400 font-semibold pt-1">⚠️ V4 chưa đủ trình cày.</p>
+                            </div>
+
+                            <div class="bg-slate-950/90 border border-rose-500/35 rounded-2xl p-4 space-y-2">
+                                <h3 class="font-gaming font-bold text-sm sm:text-base text-rose-300 border-b border-slate-800 pb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-mask text-rose-400"></i> Lấy Tộc
+                                </h3>
+                                <ul class="space-y-1.5 text-xs sm:text-sm">
+                                    <li class="flex justify-between"><span class="text-slate-300">Tộc quỷ</span><span class="font-orbitron font-bold text-emerald-400">20K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Tộc cyborg</span><span class="font-orbitron font-bold text-emerald-400">20K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Tộc v1 - v3</span><span class="font-orbitron font-bold text-emerald-400">15K</span></li>
+                                </ul>
+                                <p class="text-[11px] text-rose-400 font-semibold pt-1">⚠️ V4 chưa đủ trình cày.</p>
+                            </div>
+                        </div>
+
+                        <!-- Vũ Khí / Melee -->
+                        <div class="bg-slate-950/90 border border-purple-500/35 rounded-2xl p-4 space-y-2">
+                            <h3 class="font-gaming font-bold text-sm sm:text-base text-purple-300 border-b border-slate-800 pb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-khanda text-purple-400"></i> Vũ Khí / Melee
+                            </h3>
+                            <ul class="space-y-1.5 text-xs">
+                                <li class="flex justify-between"><span class="text-slate-300">All Melee V2</span><span class="font-orbitron font-bold text-pink-400">Đồng giá 20K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">God Human</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Sanguine Art</span><span class="font-orbitron font-bold text-emerald-400">45K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Yama</span><span class="font-orbitron font-bold text-emerald-400">20K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Lấy Saddl/Whndo/Shisui</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Ghép True Triple Katana</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Quest Cdk</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Lấy full Cdk</span><span class="font-orbitron font-bold text-emerald-400">65K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Shark Anckor</span><span class="font-orbitron font-bold text-emerald-400">30K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Lấy đinh ba giải</span><span class="font-orbitron font-bold text-emerald-400">15K</span></li>
+                                <li class="flex justify-between"><span class="text-slate-300">Soul Guitar</span><span class="font-orbitron font-bold text-emerald-400">20K</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Dịch Vụ Khác -->
+                        <div class="bg-slate-950/90 border border-amber-500/35 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <h3 class="font-gaming font-bold text-sm sm:text-base text-amber-300 border-b border-slate-800 pb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-star text-amber-400"></i> Dịch Vụ Khác
+                                </h3>
+                                <ul class="space-y-1.5 text-xs">
+                                    <li class="flex justify-between"><span class="text-slate-300">Mảnh gương</span><span class="font-orbitron font-bold text-emerald-400">10K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Đánh rip Indra</span><span class="font-orbitron font-bold text-emerald-400">10K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">1000F</span><span class="font-orbitron font-bold text-emerald-400">1K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">1m beli</span><span class="font-orbitron font-bold text-emerald-400">1K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Mastery kiếm 1-300mas</span><span class="font-orbitron font-bold text-emerald-400">15K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Mastery kiếm 300-600</span><span class="font-orbitron font-bold text-emerald-400">25K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Mastery fruit 1-300</span><span class="font-orbitron font-bold text-emerald-400">25K</span></li>
+                                    <li class="flex justify-between"><span class="text-slate-300">Mastery fruit 300-600</span><span class="font-orbitron font-bold text-emerald-400">35K</span></li>
                                 </ul>
                             </div>
 
-                            <!-- Nhóm 3: Draco & Nhóm 4: Lấy Tộc -->
-                            <div class="space-y-3.5">
-                                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
-                                    <h3 class="font-gaming font-bold text-sm sm:text-base text-emerald-300 flex items-center gap-1.5 mb-2 pb-1.5 border-b border-slate-800">
-                                        <i class="fa-solid fa-dragon text-emerald-400"></i> 3. Draco
-                                    </h3>
-                                    <ul class="space-y-1 text-xs text-slate-300">
-                                        <li class="flex justify-between"><span>Full đai</span><strong class="text-emerald-400 font-orbitron">30K</strong></li>
-                                        <li class="flex justify-between"><span>Rồng v1 - v3 <span class="text-[10px] text-slate-400">(tb đủ điểm fragment sẽ bull)</span></span><strong class="text-emerald-400 font-orbitron shrink-0 ml-2">30K</strong></li>
-                                        <li class="flex justify-between"><span>Súng rồng</span><strong class="text-emerald-400 font-orbitron">30K</strong></li>
-                                        <li class="flex justify-between"><span>Kiếm rồng</span><strong class="text-emerald-400 font-orbitron">30K</strong></li>
-                                    </ul>
-                                    <p class="mt-2 text-[11px] text-rose-400 font-semibold flex items-center gap-1">
-                                        <i class="fa-solid fa-triangle-exclamation"></i> V4 chưa đủ trình cày.
-                                    </p>
-                                </div>
-
-                                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
-                                    <h3 class="font-gaming font-bold text-sm sm:text-base text-pink-300 flex items-center gap-1.5 mb-2 pb-1.5 border-b border-slate-800">
-                                        <i class="fa-solid fa-mask text-pink-400"></i> 4. Lấy Tộc
-                                    </h3>
-                                    <ul class="space-y-1 text-xs text-slate-300">
-                                        <li class="flex justify-between"><span>Tộc quỷ</span><strong class="text-emerald-400 font-orbitron">20K</strong></li>
-                                        <li class="flex justify-between"><span>Tộc cyborg</span><strong class="text-emerald-400 font-orbitron">20K</strong></li>
-                                        <li class="flex justify-between"><span>Tộc v1 - v3</span><strong class="text-emerald-400 font-orbitron">15K</strong></li>
-                                    </ul>
-                                    <p class="mt-2 text-[11px] text-rose-400 font-semibold flex items-center gap-1">
-                                        <i class="fa-solid fa-triangle-exclamation"></i> V4 chưa đủ trình cày.
-                                    </p>
-                                </div>
-                            </div>
+                            <button type="button" onclick="openContactModal('BF-LV-1-700')" class="btn-press mt-3 w-full py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-400/50 font-gaming font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-list-check"></i> Chọn Gói Cày Thuê BF
+                            </button>
                         </div>
+                    </div>
+                </div>
+            </section>
 
-                        <!-- Nhóm 2: Vũ Khí / Melee -->
-                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
-                            <h3 class="font-gaming font-bold text-sm sm:text-base text-cyan-300 flex items-center gap-1.5 mb-2.5 pb-2 border-b border-slate-800">
-                                <i class="fa-solid fa-khanda text-cyan-400"></i> 2. Vũ Khí / Melee
-                            </h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-300">
-                                <div class="flex justify-between"><span>All Melee V2</span><strong class="text-pink-400 font-bold">Đồng giá 20K</strong></div>
-                                <div class="flex justify-between"><span>Quest Cdk</span><strong class="text-emerald-400 font-orbitron">30K</strong></div>
-                                <div class="flex justify-between"><span>God Human</span><strong class="text-emerald-400 font-orbitron">30K</strong></div>
-                                <div class="flex justify-between"><span>Lấy full Cdk</span><strong class="text-emerald-400 font-orbitron">65K</strong></div>
-                                <div class="flex justify-between"><span>Sanguine Art</span><strong class="text-emerald-400 font-orbitron">45K</strong></div>
-                                <div class="flex justify-between"><span>Shark Anckor</span><strong class="text-emerald-400 font-orbitron">30K</strong></div>
-                                <div class="flex justify-between"><span>Yama</span><strong class="text-emerald-400 font-orbitron">20K</strong></div>
-                                <div class="flex justify-between"><span>Lấy đinh ba giải</span><strong class="text-emerald-400 font-orbitron">15K</strong></div>
-                                <div class="flex justify-between"><span>Lấy Saddl/Whndo/Shisui</span><strong class="text-emerald-400 font-orbitron">30K</strong></div>
-                                <div class="flex justify-between"><span>Soul Guitar</span><strong class="text-emerald-400 font-orbitron">20K</strong></div>
-                                <div class="flex justify-between sm:col-span-2 pt-1 border-t border-slate-800/70"><span>Ghép True Triple Katana</span><strong class="text-emerald-400 font-orbitron">30K</strong></div>
-                            </div>
+            <!-- 6. LƯỚI GÓI SẢN PHẨM MỚI (6. Acc Clone & 7. Umo Cloud) -->
+            <section id="newProductsSection" class="space-y-6">
+                <div id="newProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <!-- Render tự động bằng JS -->
+                </div>
+
+                <!-- KHUNG LƯU Ý RIÊNG CHO DANH MỤC UMO CLOUD -->
+                <div id="umoCloudNoticeBox" class="rounded-3xl border-2 border-sky-400/50 bg-gradient-to-br from-[#09182c] via-[#0e152b] to-[#080d1c] p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-sky-500/25">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-slate-950 shadow-lg shrink-0">
+                            <i class="fa-solid fa-cloud-bolt text-lg"></i>
                         </div>
-
-                        <!-- Nhóm 5: Dịch Vụ Khác -->
-                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
-                            <h3 class="font-gaming font-bold text-sm sm:text-base text-purple-300 flex items-center gap-1.5 mb-2.5 pb-2 border-b border-slate-800">
-                                <i class="fa-solid fa-star text-amber-400"></i> 5. Dịch Vụ Khác
-                            </h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-300">
-                                <div class="flex justify-between"><span>Mảnh gương</span><strong class="text-emerald-400 font-orbitron">10K</strong></div>
-                                <div class="flex justify-between"><span>Mastery kiếm 1-300mas</span><strong class="text-emerald-400 font-orbitron">15K</strong></div>
-                                <div class="flex justify-between"><span>Đánh rip Indra</span><strong class="text-emerald-400 font-orbitron">10K</strong></div>
-                                <div class="flex justify-between"><span>Mastery kiếm 300-600</span><strong class="text-emerald-400 font-orbitron">25K</strong></div>
-                                <div class="flex justify-between"><span>1000F</span><strong class="text-emerald-400 font-orbitron">1K</strong></div>
-                                <div class="flex justify-between"><span>Mastery fruit 1-300</span><strong class="text-emerald-400 font-orbitron">25K</strong></div>
-                                <div class="flex justify-between"><span>1m beli</span><strong class="text-emerald-400 font-orbitron">1K</strong></div>
-                                <div class="flex justify-between"><span>Mastery fruit 300-600</span><strong class="text-emerald-400 font-orbitron">35K</strong></div>
-                            </div>
+                        <div>
+                            <h3 class="font-orbitron font-black text-base sm:text-lg text-sky-300 uppercase">Lưu Ý Quan Trọng — Umo Cloud</h3>
+                            <p class="text-xs text-slate-300">Giới hạn số lượng acc treo tối đa theo từng gói & hướng dẫn kết nối VPN</p>
                         </div>
+                    </div>
 
-                        <!-- Nút hành động lớn đặt cày thuê -->
-                        <button type="button" onclick="openContactModal('BF-LV-1-700')" class="btn-neon-gradient w-full py-3.5 px-6 rounded-2xl font-gaming font-bold text-slate-950 text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-headset text-base"></i> CHỌN GÓI CÀY THUÊ & LIÊN HỆ
-                        </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <div class="bg-slate-950/90 border border-sky-500/35 rounded-2xl p-3.5 flex items-center justify-between">
+                            <span class="font-gaming font-bold text-sm text-sky-300 flex items-center gap-2">
+                                <i class="fa-solid fa-server text-sky-400"></i> Gói Neo
+                            </span>
+                            <span class="font-orbitron font-bold text-xs sm:text-sm text-emerald-400">1-2 acc tối đa</span>
+                        </div>
+                        <div class="bg-slate-950/90 border border-indigo-500/35 rounded-2xl p-3.5 flex items-center justify-between">
+                            <span class="font-gaming font-bold text-sm text-indigo-300 flex items-center gap-2">
+                                <i class="fa-solid fa-microchip text-indigo-400"></i> Gói Pro
+                            </span>
+                            <span class="font-orbitron font-bold text-xs sm:text-sm text-emerald-400">3-4 acc tối đa</span>
+                        </div>
+                        <div class="bg-slate-950/90 border border-fuchsia-500/35 rounded-2xl p-3.5 flex items-center justify-between">
+                            <span class="font-gaming font-bold text-sm text-fuchsia-300 flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-fuchsia-400"></i> Gói Ultra
+                            </span>
+                            <span class="font-orbitron font-bold text-xs sm:text-sm text-emerald-400">5-6 acc tối đa</span>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-3 rounded-2xl bg-amber-500/15 border border-amber-400/50 flex items-start sm:items-center gap-2.5 text-xs sm:text-sm font-semibold text-amber-200">
+                        <i class="fa-solid fa-shield-halved text-amber-400 text-base mt-0.5 sm:mt-0 shrink-0"></i>
+                        <span>Nếu vào game ko dc tải <strong class="text-cyan-300 underline decoration-cyan-400/60">Proton VPN</strong> về bật lên là vào.</span>
                     </div>
                 </div>
             </section>
@@ -524,6 +571,17 @@
                     <span>Lưu ý: đây chỉ là menu tham khảo giá, vui lòng liên hệ admin để bt thêm giá.</span>
                 </div>
 
+                <!-- Khung lưu ý động khi khách chọn gói Umo Cloud -->
+                <div id="modalUmoNotice" class="hidden px-3.5 py-3 rounded-xl bg-sky-500/15 border border-sky-400/50 text-xs text-sky-200 space-y-1.5">
+                    <div class="font-gaming font-bold text-sky-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud-bolt text-sky-400"></i> Lưu ý Umo Cloud:
+                    </div>
+                    <ul class="space-y-1 pl-4 list-disc text-slate-200">
+                        <li>Neo: <strong>1-2 acc tối đa</strong> | Pro: <strong>3-4 acc tối đa</strong> | Ultra: <strong>5-6 acc tối đa</strong></li>
+                        <li class="text-amber-300 font-semibold">Nếu vào game ko dc tải Proton VPN về bật lên là vào.</li>
+                    </ul>
+                </div>
+
                 <!-- Nút SAO CHÉP NỘI DUNG ĐẶT HÀNG -->
                 <button type="button" onclick="copyOrderContent()" class="btn-press w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 font-gaming font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
                     <i class="fa-regular fa-copy"></i> SAO CHÉP NỘI DUNG ĐẶT HÀNG
@@ -567,278 +625,138 @@
 
     <script>
         // =========================================================================
-        // 1. HÌNH ẢNH BẢNG GIÁ "HOANGNAM STORE BLOX FRUIT" (SVG NGHỆ THUẬT - TỘC V1 - V3 : 15K)
+        // 1. ĐỒ HỌA SVG BẢNG GIÁ HOANGNAM STORE BLOX FRUIT (Đã sửa Tộc v1 - v3 : 15K)
         // =========================================================================
-        function createBloxFruitPosterSvgUri() {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
-  <defs>
-    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#171b36"/>
-      <stop offset="50%" stop-color="#282d57"/>
-      <stop offset="100%" stop-color="#3a4070"/>
-    </linearGradient>
-    <linearGradient id="cardPanel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e2236" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#141726" stop-opacity="0.98"/>
-    </linearGradient>
-    <linearGradient id="goldFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f6d365"/>
-      <stop offset="50%" stop-color="#fda085"/>
-      <stop offset="100%" stop-color="#f6d365"/>
-    </linearGradient>
-    <linearGradient id="pinkBanner" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffd1dc"/>
-      <stop offset="100%" stop-color="#ffb3c6"/>
-    </linearGradient>
-    <linearGradient id="goldBanner" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffe599"/>
-      <stop offset="100%" stop-color="#f9cb6c"/>
-    </linearGradient>
-    <linearGradient id="blueBanner" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#9be7ff"/>
-      <stop offset="100%" stop-color="#b39ddb"/>
-    </linearGradient>
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-  </defs>
+        const bfPosterSvgMarkup = `
+        <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block select-none">
+            <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#171b3a"/>
+                    <stop offset="50%" stop-color="#282b59"/>
+                    <stop offset="100%" stop-color="#1c2042"/>
+                </linearGradient>
+                <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1b1e36" stop-opacity="0.93"/>
+                    <stop offset="100%" stop-color="#111324" stop-opacity="0.96"/>
+                </linearGradient>
+            </defs>
 
-  <!-- Nền trời đêm trăng sao -->
-  <rect width="900" height="900" fill="url(#skyBg)"/>
-  <circle cx="145" cy="112" r="2.2" fill="#ffffff" opacity="0.85"/>
-  <circle cx="385" cy="84" r="2.6" fill="#ffe599" opacity="0.9"/>
-  <circle cx="425" cy="148" r="2" fill="#ffffff" opacity="0.75"/>
-  <circle cx="470" cy="96" r="1.8" fill="#ffffff" opacity="0.85"/>
-  <ellipse cx="260" cy="235" rx="145" ry="32" fill="#525a94" opacity="0.32"/>
-  <ellipse cx="675" cy="255" rx="170" ry="38" fill="#525a94" opacity="0.28"/>
+            <rect width="800" height="800" fill="url(#skyGrad)"/>
 
-  <!-- Dây đèn vàng ấm phía trên -->
-  <path d="M 0,25 Q 225,85 450,45 Q 675,85 900,25" fill="none" stroke="#2c241d" stroke-width="4"/>
-  <g filter="url(#softGlow)">
-    <circle cx="75" cy="48" r="7" fill="#ffe082"/>
-    <circle cx="165" cy="63" r="7" fill="#ffcc80"/>
-    <circle cx="265" cy="64" r="7" fill="#ffe082"/>
-    <circle cx="365" cy="54" r="7" fill="#ffcc80"/>
-    <circle cx="535" cy="54" r="7" fill="#ffe082"/>
-    <circle cx="635" cy="64" r="7" fill="#ffcc80"/>
-    <circle cx="735" cy="63" r="7" fill="#ffe082"/>
-    <circle cx="825" cy="48" r="7" fill="#ffcc80"/>
-  </g>
+            <path d="M0,30 Q200,75 400,35 Q600,75 800,30" fill="none" stroke="#475569" stroke-width="2.5"/>
+            <g fill="#fde047">
+                <circle cx="70" cy="44" r="5"/><circle cx="150" cy="54" r="5"/><circle cx="235" cy="55" r="5"/>
+                <circle cx="320" cy="46" r="5"/><circle cx="480" cy="46" r="5"/><circle cx="565" cy="55" r="5"/>
+                <circle cx="650" cy="53" r="5"/><circle cx="730" cy="42" r="5"/>
+            </g>
 
-  <!-- Mặt trăng khuyết & sao băng -->
-  <path d="M 275,90 A 38,38 0 1,0 320,145 A 30,30 0 1,1 275,90 Z" fill="#ffe57f" filter="url(#softGlow)"/>
-  <path d="M 355,115 L 405,155" stroke="#fff3b0" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-  <polygon points="355,110 358,117 365,117 359,121 361,128 355,124 349,128 351,121 345,117 352,117" fill="#ffe57f"/>
+            <circle cx="215" cy="110" r="34" fill="#fef08a"/>
+            <circle cx="230" cy="100" r="29" fill="#1d2144"/>
+            <polygon points="275,92 278,100 286,100 280,105 282,113 275,108 268,113 270,105 264,100 272,100" fill="#fef08a"/>
+            <polygon points="315,122 317,127 323,127 318,131 320,136 315,133 310,136 312,131 307,127 313,127" fill="#fde047"/>
 
-  <!-- Cốc cà phê nóng bên trái -->
-  <g transform="translate(55, 130)">
-    <path d="M 38,18 Q 30,5 40,-5" fill="none" stroke="#cfd8dc" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-    <path d="M 55,15 Q 48,2 58,-8" fill="none" stroke="#cfd8dc" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-    <path d="M 78,42 C 102,42 102,78 78,78" fill="none" stroke="#d7ccc8" stroke-width="8" stroke-linecap="round"/>
-    <path d="M 15,28 L 82,28 L 76,86 C 75,94 68,98 48,98 C 28,98 22,94 21,86 Z" fill="#eceff1" stroke="#4e342e" stroke-width="3"/>
-    <ellipse cx="48.5" cy="28" rx="33.5" ry="7" fill="#6d4c41" stroke="#4e342e" stroke-width="2"/>
-  </g>
+            <rect x="65" y="135" width="66" height="72" rx="14" fill="#e2e8f0"/>
+            <path d="M131,150 Q152,150 152,170 Q152,190 131,190" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+            <path d="M85,122 Q80,106 89,94 M102,120 Q97,102 106,90" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
 
-  <!-- Tiêu đề HOANGNAM STORE BLOX FRUIT -->
-  <g text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="900">
-    <text x="640" y="135" font-size="56" fill="url(#pinkBanner)" stroke="#231942" stroke-width="5" paint-order="stroke" transform="rotate(-3 640 135)">HOANGNAM</text>
-    <text x="645" y="195" font-size="54" fill="url(#goldBanner)" stroke="#231942" stroke-width="5" paint-order="stroke" transform="rotate(-2 645 195)">STORE</text>
-    <text x="640" y="262" font-size="60" fill="url(#blueBanner)" stroke="#1b1438" stroke-width="6" paint-order="stroke" transform="rotate(-2 640 262)">BLOX FRUIT</text>
-    <text x="640" y="294" font-size="21" font-style="italic" font-weight="700" fill="#e2e8f0">“Uy Tín - Nhanh Chóng - Giá Hợp Lý”</text>
-  </g>
+            <g text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="900">
+                <text x="555" y="102" font-size="48" fill="#fbcfe8" stroke="#1e1b4b" stroke-width="4" paint-order="stroke">HOANGNAM</text>
+                <text x="555" y="148" font-size="44" fill="#fde68a" stroke="#1e1b4b" stroke-width="4" paint-order="stroke">STORE</text>
+                <text x="555" y="200" font-size="52" fill="#bfdbfe" stroke="#1e1b4b" stroke-width="4" paint-order="stroke">BLOX FRUIT</text>
+                <text x="555" y="226" font-size="16" font-style="italic" fill="#e2e8f0">“Uy Tín - Nhanh Chóng - Giá Hợp Lý”</text>
+            </g>
 
-  <!-- Chú mèo ngủ dễ thương trên khung Cày Lever -->
-  <g transform="translate(305, 240)">
-    <ellipse cx="62" cy="48" rx="45" ry="22" fill="#f5ebe0" stroke="#3d2c2e" stroke-width="2.5"/>
-    <path d="M 35,34 Q 55,25 75,34 Q 68,46 42,44 Z" fill="#d48c46"/>
-    <circle cx="28" cy="42" r="20" fill="#f5ebe0" stroke="#3d2c2e" stroke-width="2.5"/>
-    <polygon points="14,28 16,12 28,24" fill="#d48c46" stroke="#3d2c2e" stroke-width="2"/>
-    <polygon points="32,24 44,12 44,28" fill="#f5ebe0" stroke="#3d2c2e" stroke-width="2"/>
-    <path d="M 18,42 Q 22,46 26,42" fill="none" stroke="#3d2c2e" stroke-width="2"/>
-    <path d="M 31,42 Q 35,46 39,42" fill="none" stroke="#3d2c2e" stroke-width="2"/>
-    <path d="M 105,52 Q 128,45 122,62 Q 112,72 95,62" fill="none" stroke="#d48c46" stroke-width="8" stroke-linecap="round"/>
-  </g>
+            <rect x="28" y="242" width="275" height="218" rx="18" fill="url(#boxGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="44" y="226" width="165" height="34" rx="14" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="126" y="249" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="800" font-size="20" fill="#f8fafc">⚡ Cày Lever</text>
+            <g font-family="'Be Vietnam Pro', sans-serif" font-size="15.5" font-weight="600" fill="#f1f5f9">
+                <text x="44" y="286">Lv 1 - 700</text><text x="220" y="286" fill="#fde047">: 10K</text>
+                <text x="44" y="313">700 - 1500</text><text x="220" y="313" fill="#fde047">: 20K</text>
+                <text x="44" y="340">1500 - 2800</text><text x="220" y="340" fill="#fde047">: 50K</text>
+                <text x="44" y="367">Lv 1 - 2800</text><text x="220" y="367" fill="#fde047">: 50K</text>
+                <text x="44" y="394">Full quest ẩn Sea 1</text><text x="220" y="394" fill="#fde047">: 50K</text>
+            </g>
+            <text x="165" y="436" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="900" font-size="23" fill="#fbbf24">✨ + 20% Card ✨</text>
 
-  <!-- KHUNG 1: CÀY LEVER -->
-  <g transform="translate(28, 305)">
-    <rect x="0" y="18" width="335" height="215" rx="18" fill="url(#cardPanel)" stroke="url(#goldFrame)" stroke-width="3"/>
-    <rect x="14" y="0" width="215" height="42" rx="21" fill="#1b1f33" stroke="url(#goldFrame)" stroke-width="2.5"/>
-    <text x="32" y="29" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="900" fill="#fff">⚡ Cày Lever</text>
+            <rect x="316" y="242" width="456" height="218" rx="18" fill="url(#boxGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="348" y="226" width="215" height="34" rx="14" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="455" y="249" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="800" font-size="20" fill="#f8fafc">⚔️ Vũ Khí / Melee</text>
+            <g font-family="'Be Vietnam Pro', sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">
+                <text x="330" y="284">All Melee V2</text><text x="435" y="284" fill="#fda4af">: Đồng giá 20K</text>
+                <text x="330" y="310">God Human</text><text x="435" y="310" fill="#fde047">: 30K</text>
+                <text x="330" y="336">Sanguine Art</text><text x="435" y="336" fill="#fde047">: 45K</text>
+                <text x="330" y="362">Yama</text><text x="435" y="362" fill="#fde047">: 20K</text>
+                <text x="330" y="388">Lấy Saddl/Whndo/Shisui</text><text x="502" y="388" fill="#fde047">: 30K</text>
+                <text x="330" y="414">Ghép True Triple Katana</text><text x="502" y="414" fill="#fde047">: 30K</text>
 
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="700" fill="#f1f5f9">
-      <text x="18" y="68">Lv 1 - 700</text>
-      <text x="195" y="68" fill="#fde047">: 10K</text>
+                <text x="562" y="284">Quest Cdk</text><text x="692" y="284" fill="#fde047">: 30K</text>
+                <text x="562" y="310">Lấy full Cdk</text><text x="692" y="310" fill="#fde047">: 65K</text>
+                <text x="562" y="336">Shark Anckor</text><text x="692" y="336" fill="#fde047">: 30K</text>
+                <text x="562" y="362">Lấy đinh ba giải</text><text x="692" y="362" fill="#fde047">: 15K</text>
+                <text x="562" y="388">Soul Guitar</text><text x="692" y="388" fill="#fde047">: 20K</text>
+            </g>
 
-      <text x="18" y="96">700 - 1500</text>
-      <text x="195" y="96" fill="#fde047">: 20K</text>
+            <rect x="28" y="484" width="356" height="172" rx="18" fill="url(#boxGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="44" y="468" width="138" height="34" rx="14" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="113" y="491" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="800" font-size="20" fill="#f8fafc">🐉 Draco</text>
+            <g font-family="'Be Vietnam Pro', sans-serif" font-size="14.5" font-weight="600" fill="#f1f5f9">
+                <text x="44" y="524">Full đai</text><text x="218" y="524" fill="#fde047">: 30K</text>
+                <text x="44" y="550">Rồng v1 - v3</text><text x="218" y="550" fill="#fde047">: 30K</text>
+                <text x="44" y="566" font-size="10.5" font-style="italic" fill="#cbd5e1">(tb đủ điểm fragment sẽ bull)</text>
+                <text x="44" y="592">Súng rồng</text><text x="218" y="592" fill="#fde047">: 30K</text>
+                <text x="44" y="618">Kiếm rồng</text><text x="218" y="618" fill="#fde047">: 30K</text>
+                <text x="44" y="644" font-size="13" fill="#fda4af">⚠️ V4 chưa đủ trình cày.</text>
+            </g>
 
-      <text x="18" y="124">1500 - 2800</text>
-      <text x="195" y="124" fill="#fde047">: 50K</text>
+            <rect x="398" y="484" width="374" height="172" rx="18" fill="url(#boxGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="424" y="468" width="192" height="34" rx="14" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="520" y="491" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="800" font-size="20" fill="#f8fafc">⭐ Dịch Vụ Khác</text>
+            <g font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">
+                <text x="412" y="526">Mảnh gương</text><text x="518" y="526" fill="#fde047">: 10K</text>
+                <text x="412" y="552">Đánh rip Indra</text><text x="518" y="552" fill="#fde047">: 10K</text>
+                <text x="412" y="578">1000F</text><text x="518" y="578" fill="#fde047">: 1K</text>
+                <text x="412" y="604">1m beli</text><text x="518" y="604" fill="#fde047">: 1K</text>
 
-      <text x="18" y="152">Lv 1 - 2800</text>
-      <text x="195" y="152" fill="#fde047">: 50K</text>
+                <text x="564" y="526">Mastery kiếm 1-300mas</text><text x="726" y="526" fill="#fde047">: 15K</text>
+                <text x="564" y="552">Mastery kiếm 300-600</text><text x="726" y="552" fill="#fde047">: 25K</text>
+                <text x="564" y="578">Mastery fruit 1-300</text><text x="726" y="578" fill="#fde047">: 25K</text>
+                <text x="564" y="604">Mastery fruit 300-600</text><text x="726" y="604" fill="#fde047">: 35K</text>
+            </g>
 
-      <text x="18" y="180">Full quest ẩn Sea 1</text>
-      <text x="195" y="180" fill="#fde047">: 50K</text>
-    </g>
-    <text x="167" y="216" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="900" fill="#fbbf24" filter="url(#softGlow)">✨ + 20% Card ✨</text>
-  </g>
+            <rect x="28" y="678" width="440" height="62" rx="16" fill="url(#boxGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="44" y="662" width="142" height="30" rx="12" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="115" y="683" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="800" font-size="18" fill="#f8fafc">👹 Lấy Tộc</text>
+            <g font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">
+                <text x="42" y="712">Tộc quỷ: <tspan fill="#fde047">20K</tspan></text>
+                <text x="165" y="712">Tộc cyborg: <tspan fill="#fde047">20K</tspan></text>
+                <text x="315" y="712">Tộc v1 - v3: <tspan fill="#fde047">15K</tspan></text>
+                <text x="42" y="732" font-size="11.5" fill="#fda4af">⚠️ V4 chưa đủ trình cày.</text>
+            </g>
 
-  <!-- KHUNG 2: VŨ KHÍ / MELEE -->
-  <g transform="translate(378, 305)">
-    <rect x="0" y="18" width="494" height="215" rx="18" fill="url(#cardPanel)" stroke="url(#goldFrame)" stroke-width="3"/>
-    <rect x="115" y="0" width="265" height="42" rx="21" fill="#1b1f33" stroke="url(#goldFrame)" stroke-width="2.5"/>
-    <text x="247" y="29" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="900" fill="#fff">Vũ Khí / Melee</text>
+            <g font-family="'Chakra Petch', sans-serif" font-weight="800" text-anchor="middle">
+                <text x="635" y="704" font-size="22" fill="#fde68a">⚡ Liên Hệ Ngay</text>
+                <text x="635" y="730" font-size="20" fill="#f8fafc">Để Được Hỗ Trợ!</text>
+            </g>
 
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">
-      <text x="14" y="66">All Melee V2</text>
-      <text x="122" y="66" fill="#fb7185">: Đồng giá 20K</text>
-
-      <text x="14" y="93">God Human</text>
-      <text x="122" y="93" fill="#fde047">: 30K</text>
-
-      <text x="14" y="120">Sanguine Art</text>
-      <text x="122" y="120" fill="#fde047">: 45K</text>
-
-      <text x="14" y="147">Yama</text>
-      <text x="122" y="147" fill="#fde047">: 20K</text>
-
-      <text x="14" y="174" font-size="14.5">Lấy Saddl/Whndo/Shisui</text>
-      <text x="192" y="174" fill="#fde047">: 30K</text>
-
-      <text x="14" y="201" font-size="14.5">Ghép True Triple Katana</text>
-      <text x="192" y="201" fill="#fde047">: 30K</text>
-    </g>
-
-    <line x1="252" y1="50" x2="252" y2="215" stroke="#475569" stroke-width="1.5"/>
-
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">
-      <text x="264" y="66">Quest Cdk</text>
-      <text x="398" y="66" fill="#fde047">: 30K</text>
-
-      <text x="264" y="93">Lấy full Cdk</text>
-      <text x="398" y="93" fill="#fde047">: 65K</text>
-
-      <text x="264" y="120">Shark Anckor</text>
-      <text x="398" y="120" fill="#fde047">: 30K</text>
-
-      <text x="264" y="147">Lấy đinh ba giải</text>
-      <text x="398" y="147" fill="#fde047">: 15K</text>
-
-      <text x="264" y="174">Soul Guitar</text>
-      <text x="398" y="174" fill="#fde047">: 20K</text>
-    </g>
-  </g>
-
-  <!-- KHUNG 3: DRACO -->
-  <g transform="translate(28, 550)">
-    <rect x="0" y="18" width="405" height="195" rx="18" fill="url(#cardPanel)" stroke="url(#goldFrame)" stroke-width="3"/>
-    <rect x="14" y="0" width="180" height="42" rx="21" fill="#1b1f33" stroke="url(#goldFrame)" stroke-width="2.5"/>
-    <text x="30" y="29" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="900" fill="#fff">🐉 Draco</text>
-
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#f1f5f9">
-      <text x="18" y="66">Full đai</text>
-      <text x="180" y="66" fill="#fde047">: 30K</text>
-
-      <text x="18" y="93">Rồng v1 - v3</text>
-      <text x="180" y="93" fill="#fde047">: 30K</text>
-      <text x="18" y="112" font-size="12.5" font-style="italic" fill="#cbd5e1">(tb đủ điểm fragment sẽ bull)</text>
-
-      <text x="18" y="138">Súng rồng</text>
-      <text x="180" y="138" fill="#fde047">: 30K</text>
-
-      <text x="18" y="165">Kiếm rồng</text>
-      <text x="180" y="165" fill="#fde047">: 30K</text>
-    </g>
-    <text x="18" y="196" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#fda4af">⚠️ V4 chưa đủ trình cày.</text>
-  </g>
-
-  <!-- KHUNG 4: DỊCH VỤ KHÁC -->
-  <g transform="translate(448, 550)">
-    <rect x="0" y="18" width="424" height="195" rx="18" fill="url(#cardPanel)" stroke="url(#goldFrame)" stroke-width="3"/>
-    <rect x="14" y="0" width="235" height="42" rx="21" fill="#1b1f33" stroke="url(#goldFrame)" stroke-width="2.5"/>
-    <text x="28" y="29" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="900" fill="#fff">⭐ Dịch Vụ Khác</text>
-
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">
-      <text x="14" y="68">Mảnh gương</text>
-      <text x="135" y="68" fill="#fde047">: 10K</text>
-
-      <text x="14" y="98">Đánh rip Indra</text>
-      <text x="135" y="98" fill="#fde047">: 10K</text>
-
-      <text x="14" y="128">1000F</text>
-      <text x="135" y="128" fill="#fde047">: 1K</text>
-
-      <text x="14" y="158">1m beli</text>
-      <text x="135" y="158" fill="#fde047">: 1K</text>
-    </g>
-
-    <line x1="192" y1="50" x2="192" y2="190" stroke="#475569" stroke-width="1.5"/>
-
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">
-      <text x="202" y="68">Mastery kiếm 1-300mas</text>
-      <text x="368" y="68" fill="#fde047">: 15K</text>
-
-      <text x="202" y="98">Mastery kiếm 300-600</text>
-      <text x="368" y="98" fill="#fde047">: 25K</text>
-
-      <text x="202" y="128">Mastery fruit 1-300</text>
-      <text x="368" y="128" fill="#fde047">: 25K</text>
-
-      <text x="202" y="158">Mastery fruit 300-600</text>
-      <text x="368" y="158" fill="#fde047">: 35K</text>
-    </g>
-  </g>
-
-  <!-- KHUNG 5: LẤY TỘC (ĐÃ CẬP NHẬT THÀNH TỘC V1 - V3 : 15K) -->
-  <g transform="translate(28, 758)">
-    <rect x="0" y="14" width="520" height="100" rx="16" fill="url(#cardPanel)" stroke="url(#goldFrame)" stroke-width="3"/>
-    <rect x="14" y="-4" width="185" height="36" rx="18" fill="#1b1f33" stroke="url(#goldFrame)" stroke-width="2.5"/>
-    <text x="28" y="21" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="900" fill="#fff">👹 Lấy Tộc</text>
-
-    <g font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">
-      <text x="18" y="52">Tộc quỷ</text>
-      <text x="125" y="52" fill="#fde047">: 20K</text>
-
-      <text x="18" y="75">Tộc cyborg</text>
-      <text x="125" y="75" fill="#fde047">: 20K</text>
-
-      <text x="235" y="52">Tộc v1 - v3</text>
-      <text x="345" y="52" fill="#fde047">: 15K</text>
-
-      <text x="18" y="101" font-size="14.5" fill="#fda4af">⚠️ V4 chưa đủ trình cày.</text>
-    </g>
-  </g>
-
-  <!-- Banner Liên Hệ Ngay góc phải dưới -->
-  <g transform="translate(570, 765)">
-    <text x="42" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="900" fill="#fde047">⚡ Liên Hệ Ngay</text>
-    <text x="55" y="82" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#f8fafc">Để Được Hỗ Trợ!</text>
-  </g>
-
-  <!-- Footer cam kết dưới cùng -->
-  <g transform="translate(0, 868)">
-    <rect x="0" y="0" width="900" height="32" fill="#121526" opacity="0.92"/>
-    <text x="165" y="22" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">🛡️ Cam Kết Uy Tín</text>
-    <text x="450" y="22" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">⚡ Hoàn Thành Nhanh Chóng</text>
-    <text x="735" y="22" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">🎧 Hỗ Trợ Tận Tâm</text>
-  </g>
-</svg>`;
-            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-        }
+            <rect x="0" y="752" width="800" height="48" fill="#0f172a" fill-opacity="0.9"/>
+            <g font-family="'Be Vietnam Pro', sans-serif" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">
+                <text x="145" y="781">🛡️ Cam Kết Uy Tín</text>
+                <text x="400" y="781">⚡ Hoàn Thành Nhanh Chóng</text>
+                <text x="655" y="781">🎧 Hỗ Trợ Tận Tâm</text>
+            </g>
+        </svg>`;
 
         function mountBloxFruitPosters() {
-            const uri = createBloxFruitPosterSvgUri();
             document.querySelectorAll('.bf-poster-container').forEach(el => {
-                el.innerHTML = `<img src="${uri}" alt="HOANGNAM STORE BLOX FRUIT - Bảng Giá Cày Thuê" class="w-full h-auto block select-none">`;
+                el.innerHTML = bfPosterSvgMarkup;
             });
         }
 
         // =========================================================================
-        // 2. DANH SÁCH 8 GÓI SẢN PHẨM CHÍNH
+        // 2. DANH SÁCH SẢN PHẨM THEO ĐÚNG THỨ TỰ: BAN ĐẦU LÊN ĐẦU -> MỚI Ở SAU
         // =========================================================================
-        const mainProducts = [
+        // Nhóm ban đầu (1-4): Acc Pet Sim 99 -> Acc Blox Fruit -> Bút Sivi -> Tab Clone
+        const initialProducts = [
             {
                 id: 'PS99-R7',
                 category: 'pet-sim-99',
@@ -937,27 +855,91 @@
             }
         ];
 
+        // Nhóm mới thêm (6-7): Acc Clone -> Umo Cloud
+        const newProducts = [
+            {
+                id: 'ACC-CLONE-QT',
+                category: 'acc',
+                categoryLabel: 'Acc Clone',
+                badge: 'NEW 100%',
+                badgeStyle: 'from-teal-500 to-emerald-600',
+                title: 'Clone QT New 100%',
+                priceDisplay: '150₫/1',
+                description: 'Acc clone quốc tế trắng tinh mới 100%, sạch sẽ, thích hợp tạo acc phụ hoặc cày sự kiện số lượng lớn.',
+                bannerText: 'ACC CLONE • QT NEW 100%',
+                bannerColors: '06201c/14b8a6'
+            },
+            {
+                id: 'ACC-CLONE-TRAU',
+                category: 'acc',
+                categoryLabel: 'Acc Clone',
+                badge: 'SIU TRÂU',
+                badgeStyle: 'from-emerald-500 to-cyan-600',
+                title: 'Acc Clone Siu Trâu',
+                priceDisplay: '7.000đ (7k/1)',
+                description: 'Acc clone độ bền cực cao, chuyên dùng treo máy AFK farm dài ngày siêu ổn định, hạn chế rủi ro.',
+                bannerText: 'ACC CLONE • SIU TRÂU',
+                bannerColors: '071c26/06b6d4'
+            },
+            {
+                id: 'UMO-NEO',
+                category: 'umo-cloud',
+                categoryLabel: 'Umo Cloud',
+                badge: '1-2 ACC MAX',
+                badgeStyle: 'from-sky-500 to-blue-600',
+                title: 'Umo Cloud - Neo',
+                priceDisplay: '12.000đ (12k/5 day)',
+                description: 'Thuê máy ảo Umo Cloud gói Neo thời hạn 5 ngày, hỗ trợ treo tối đa 1-2 acc mượt mà.',
+                bannerText: 'UMO CLOUD • NEO 5 DAY',
+                bannerColors: '081a30/38bdf8'
+            },
+            {
+                id: 'UMO-PRO',
+                category: 'umo-cloud',
+                categoryLabel: 'Umo Cloud',
+                badge: '3-4 ACC MAX',
+                badgeStyle: 'from-blue-500 to-indigo-600',
+                title: 'Umo Cloud - Pro',
+                priceDisplay: '12.000đ (12k/4 day)',
+                description: 'Thuê máy ảo Umo Cloud gói Pro thời hạn 4 ngày, cấu hình mạnh treo tối đa 3-4 acc cùng lúc.',
+                bannerText: 'UMO CLOUD • PRO 4 DAY',
+                bannerColors: '0f1636/6366f1'
+            },
+            {
+                id: 'UMO-ULTRA',
+                category: 'umo-cloud',
+                categoryLabel: 'Umo Cloud',
+                badge: '5-6 ACC MAX',
+                badgeStyle: 'from-indigo-500 to-fuchsia-600',
+                title: 'Umo Cloud - Ultra',
+                priceDisplay: '12.000đ (12k/3 day)',
+                description: 'Thuê máy ảo Umo Cloud gói Ultra thời hạn 3 ngày, hiệu năng tối đa treo 5-6 acc ổn định.',
+                bannerText: 'UMO CLOUD • ULTRA 3 DAY',
+                bannerColors: '1a0e36/d946ef'
+            }
+        ];
+
         // =========================================================================
-        // 3. DANH SÁCH ĐẦY ĐỦ CHO DROPDOWN TRONG HỘP THOẠI LIÊN HỆ ADMIN
+        // 3. DANH SÁCH ĐẦY ĐỦ CHO DROPDOWN TRONG HỘP THOẠI LIÊN HỆ ADMIN (ĐÚNG THỨ TỰ)
         // =========================================================================
         const serviceOptions = [
-            // Acc Pet Sim 99
+            // 1. Acc Pet Sim 99
             { id: 'PS99-R7', group: 'Acc Pet Sim 99', title: 'Acc Rank 7 (Ps99)', price: '2.000đ (2k vnd)' },
             { id: 'PS99-R10', group: 'Acc Pet Sim 99', title: 'Acc Rank 10 (Ps99)', price: '5.000đ (5k vnd)' },
             { id: 'PS99-R20', group: 'Acc Pet Sim 99', title: 'Acc Rank 20 (Ps99)', price: '17.000đ (17k vnd)' },
 
-            // Acc Blox Fruit
+            // 2. Acc Blox Fruit
             { id: 'BF-GODMAX', group: 'Acc Blox Fruit', title: 'Acc God Max', price: '22.000đ (22k vnd)' },
 
-            // Bút Sivi
+            // 3. Bút Sivi
             { id: 'SIVI-1M', group: 'Bút Sivi', title: 'Bút Sivi (1 Tháng)', price: '10.000đ (10k/1 bút 1 tháng)' },
 
-            // Tab Clone (Key Zam Premium)
+            // 4. Tab Clone (Key Zam Premium)
             { id: 'ZAM-1W', group: 'Tab Clone (Key Zam Premium)', title: 'Key Zam Premium (1 Tuần)', price: '2.000đ (1 tuần 2k)' },
             { id: 'ZAM-1M', group: 'Tab Clone (Key Zam Premium)', title: 'Key Zam Premium (1 Tháng)', price: '5.000đ (1 tháng 5k)' },
             { id: 'ZAM-1Y', group: 'Tab Clone (Key Zam Premium)', title: 'Key Zam Premium (1 Năm)', price: '60.000đ (1 năm 60k)' },
 
-            // Cày Thuê BF - Cày Lever
+            // 5. Cày Thuê BF - Cày Lever
             { id: 'BF-LV-1-700', group: 'Cày Thuê BF - Cày Lever (+20% Card)', title: 'Cày Lever: Lv 1 - 700', price: '10.000đ (10K)' },
             { id: 'BF-LV-700-1500', group: 'Cày Thuê BF - Cày Lever (+20% Card)', title: 'Cày Lever: 700 - 1500', price: '20.000đ (20K)' },
             { id: 'BF-LV-1500-2800', group: 'Cày Thuê BF - Cày Lever (+20% Card)', title: 'Cày Lever: 1500 - 2800', price: '50.000đ (50K)' },
@@ -996,35 +978,23 @@
             { id: 'BF-MAS-KIEM-1', group: 'Cày Thuê BF - Dịch Vụ Khác', title: 'Dịch Vụ Khác: Mastery kiếm 1-300mas', price: '15.000đ (15K)' },
             { id: 'BF-MAS-KIEM-2', group: 'Cày Thuê BF - Dịch Vụ Khác', title: 'Dịch Vụ Khác: Mastery kiếm 300-600', price: '25.000đ (25K)' },
             { id: 'BF-MAS-FRUIT-1', group: 'Cày Thuê BF - Dịch Vụ Khác', title: 'Dịch Vụ Khác: Mastery fruit 1-300', price: '25.000đ (25K)' },
-            { id: 'BF-MAS-FRUIT-2', group: 'Cày Thuê BF - Dịch Vụ Khác', title: 'Dịch Vụ Khác: Mastery fruit 300-600', price: '35.000đ (35K)' }
+            { id: 'BF-MAS-FRUIT-2', group: 'Cày Thuê BF - Dịch Vụ Khác', title: 'Dịch Vụ Khác: Mastery fruit 300-600', price: '35.000đ (35K)' },
+
+            // 6. Acc Clone
+            { id: 'ACC-CLONE-QT', group: 'Acc Clone', title: 'Clone QT New 100%', price: '150₫/1' },
+            { id: 'ACC-CLONE-TRAU', group: 'Acc Clone', title: 'Acc Clone Siu Trâu', price: '7.000đ (7k/1)' },
+
+            // 7. Umo Cloud
+            { id: 'UMO-NEO', group: 'Umo Cloud (1-6 Acc Max)', title: 'Umo Cloud - Neo (1-2 acc tối đa)', price: '12.000đ (12k/5 day)' },
+            { id: 'UMO-PRO', group: 'Umo Cloud (1-6 Acc Max)', title: 'Umo Cloud - Pro (3-4 acc tối đa)', price: '12.000đ (12k/4 day)' },
+            { id: 'UMO-ULTRA', group: 'Umo Cloud (1-6 Acc Max)', title: 'Umo Cloud - Ultra (5-6 acc tối đa)', price: '12.000đ (12k/3 day)' }
         ];
 
         // =========================================================================
-        // 4. HIỂN THỊ DANH SÁCH 8 SẢN PHẨM & LỌC DANH MỤC
+        // 4. HIỂN THỊ DANH SÁCH SẢN PHẨM & LỌC DANH MỤC
         // =========================================================================
-        function renderProductCards(category) {
-            const grid = document.getElementById('productsGrid');
-            const productsSection = document.getElementById('productsSection');
-            const cayThueSection = document.getElementById('cayThueBfSection');
-
-            if (category === 'cay-thue-bf') {
-                productsSection.classList.add('hidden');
-                cayThueSection.classList.remove('hidden');
-                return;
-            }
-
-            productsSection.classList.remove('hidden');
-            if (category === 'all') {
-                cayThueSection.classList.remove('hidden');
-            } else {
-                cayThueSection.classList.add('hidden');
-            }
-
-            const filtered = category === 'all'
-                ? mainProducts
-                : mainProducts.filter(p => p.category === category);
-
-            grid.innerHTML = filtered.map(item => `
+        function buildCardHtml(item) {
+            return `
                 <article class="shop-card rounded-2xl border border-slate-800 flex flex-col justify-between group">
                     <div>
                         <div class="relative aspect-[16/9] bg-slate-950 overflow-hidden">
@@ -1064,7 +1034,58 @@
                         </button>
                     </div>
                 </article>
-            `).join('');
+            `;
+        }
+
+        function renderProductCards(category) {
+            const initialSection = document.getElementById('initialProductsSection');
+            const initialGrid = document.getElementById('initialProductsGrid');
+            const cayThueSection = document.getElementById('cayThueBfSection');
+            const newSection = document.getElementById('newProductsSection');
+            const newGrid = document.getElementById('newProductsGrid');
+            const umoNoticeBox = document.getElementById('umoCloudNoticeBox');
+
+            if (category === 'all') {
+                initialSection.classList.remove('hidden');
+                cayThueSection.classList.remove('hidden');
+                newSection.classList.remove('hidden');
+                umoNoticeBox.classList.remove('hidden');
+
+                initialGrid.innerHTML = initialProducts.map(buildCardHtml).join('');
+                newGrid.innerHTML = newProducts.map(buildCardHtml).join('');
+                return;
+            }
+
+            if (category === 'cay-thue-bf') {
+                initialSection.classList.add('hidden');
+                cayThueSection.classList.remove('hidden');
+                newSection.classList.add('hidden');
+                return;
+            }
+
+            if (category === 'acc' || category === 'umo-cloud') {
+                initialSection.classList.add('hidden');
+                cayThueSection.classList.add('hidden');
+                newSection.classList.remove('hidden');
+
+                const filteredNew = newProducts.filter(p => p.category === category);
+                newGrid.innerHTML = filteredNew.map(buildCardHtml).join('');
+
+                if (category === 'umo-cloud') {
+                    umoNoticeBox.classList.remove('hidden');
+                } else {
+                    umoNoticeBox.classList.add('hidden');
+                }
+                return;
+            }
+
+            // Các danh mục ban đầu đơn lẻ (pet-sim-99, blox-fruit, but-sivi, tab-clone)
+            initialSection.classList.remove('hidden');
+            cayThueSection.classList.add('hidden');
+            newSection.classList.add('hidden');
+
+            const filteredInitial = initialProducts.filter(p => p.category === category);
+            initialGrid.innerHTML = filteredInitial.map(buildCardHtml).join('');
         }
 
         function filterCategory(category) {
@@ -1115,6 +1136,13 @@
             document.getElementById('modalGroupLabel').textContent = found.group;
             document.getElementById('modalServiceTitle').textContent = found.title;
             document.getElementById('modalServicePrice').textContent = found.price;
+
+            const modalUmoNotice = document.getElementById('modalUmoNotice');
+            if (found.id.startsWith('UMO-')) {
+                modalUmoNotice.classList.remove('hidden');
+            } else {
+                modalUmoNotice.classList.add('hidden');
+            }
 
             activeOrderMessage = `Chào Admin HoangNamStore, mình muốn hỏi/mua: ${found.title} - Giá tham khảo: ${found.price} (Mã: #${activeRefCode})`;
         }
